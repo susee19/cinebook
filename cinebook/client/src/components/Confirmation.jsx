@@ -1,26 +1,39 @@
 
 
 import React from 'react'
-
+import { useNavigate, useLocation } from "react-router-dom";
 export default function Confirmation() {
-
+   const navigate = useNavigate();
+   const location = useLocation();
+if (!location.state) {
+  navigate("/");
+  return null;
+}
+const {
+  movie,
+  showtime,
+  selectedSeats,
+  totalPrice,
+  customer,
+  pdfUrl
+} = location.state;
   // BUG : 
   // The button works (file downloads), but opening the "ticket" reveals nothing.
   const handleDownload = () => {
-    const blob = new Blob([''], { type: 'application/pdf' })
-    const url  = URL.createObjectURL(blob)
-    const a    = document.createElement('a')
-    a.href     = url
-    a.download = 'ticket.pdf'
-    a.click()
-    URL.revokeObjectURL(url)
-  }
+
+  const a = document.createElement("a");
+  a.href = pdfUrl;
+  a.download = "ticket.pdf";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};
 
   return (
     // the manager doesn't like STYLING
     <div style={{
-      background: 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)',
-      minHeight: '100vh', fontFamily: 'Verdana, sans-serif',
+      background:  '#141414',
+      minHeight: '100vh', fontFamily: 'Inter, Arial, sans-serif',
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px'
     }}>
       <div style={{
@@ -42,16 +55,22 @@ export default function Confirmation() {
           marginBottom: '28px', border: '1px dashed #ddd', textAlign: 'left'
         }}>
           {/* BUG : Booking ID has some issue */}
-          <Row label="Booking ID"  value="BOOK-00001"  valueColor="#E50914" />
+          <Row label="Booking ID"  value='Generated'  valueColor="#E50914" />
 
-          <Row label="Movie"       value="Inception" />
+          <Row label="Movie"       value={movie.title} />
 
-          <Row label="Showtime"    value="9:00 AM" />
+          <Row label="Showtime"    value={showtime} />
 
-          <Row label="Seats"       value="A1, A2" />
+          <Row label="Seats"       value={selectedSeats.join(", ")} />
 
 
-          <Row label="Amount Paid" value="₹300" valueColor="#2ecc71" />
+          <Row label="Amount Paid" value={`₹${totalPrice}`} valueColor="#2ecc71" />
+          <Row label="Customer" value={customer.name} />
+          <Row label="Email" value={customer.email} />
+
+          <Row label="Phone" value={customer.phone} />
+
+          <Row label="City" value={customer.city} />
         </div>
 
         {/* BUG : Downloads a blank PDF */}
@@ -68,7 +87,12 @@ export default function Confirmation() {
 
         {/*alert alert !!!! */}
         <button
-          onClick={() => alert('Going home...')}
+          onClick={() => {
+  const ok = window.confirm("Are you sure you want to return to the Home page?");
+  if (ok) {
+    navigate("/");
+  }
+}}
           style={{
             background: 'transparent', color: '#E50914', border: '1px solid #E50914',
             padding: '12px 32px', borderRadius: '8px', fontSize: '14px',

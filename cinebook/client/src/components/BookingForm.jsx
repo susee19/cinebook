@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react'
-
+import React, { useState,useEffect} from 'react'
+import { useNavigate, useLocation } from "react-router-dom";
 export default function BookingForm() {
   const [form, setForm] = useState({
     name:         '',
@@ -9,23 +9,131 @@ export default function BookingForm() {
     phone:        '',
     city:         '',
   })
+  const navigate = useNavigate();
+  const location = useLocation();
+  const {
+    movie,
+    showtime,
+    selectedSeats,
+    totalPrice
+  } = location.state;
+   useEffect(() => {
+  const draft = localStorage.getItem("cinebook_draft");
 
+  if (draft) {
+    setForm(JSON.parse(draft));
+  }
+}, []);
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-
-  const handleSubmit = () => {
-    // TODO: connect to backend
-  }
-
  
-  const handleSaveDraft = () => {
-    localStorage.setItem('cinebook_draft', JSON.stringify(form))
+  let value = e.target.value;
+
+  if (e.target.name === "phone") {
+    value = value.replace(/\D/g, "");
   }
 
+  setForm({
+    ...form,
+    [e.target.name]: value
+  });
 
-  const fakeAmount = 149
+};
+  const handleSubmit = async () => {
+
+  if (
+    !form.name ||
+    !form.email ||
+    !form.confirmEmail ||
+    !form.phone ||
+    !form.city
+  ) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(form.email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (form.email !== form.confirmEmail) {
+    alert("Emails do not match.");
+    return;
+  }
+
+  if (form.phone.length !== 10) {
+    alert("Phone number must contain exactly 10 digits.");
+    return;
+  }
+
+  if (selectedSeats.length === 0) {
+    alert("Please select at least one seat.");
+    return;
+  }
+
+  try {
+
+    const response = await fetch("http://localhost:5001/api/bookings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        movie_id: movie.id,
+        movie_title: movie.title,
+        showtime,
+        seats: selectedSeats,
+        amount: totalPrice,
+        customer_name: form.name,
+        customer_email: form.email,
+        customer_phone: form.phone,
+        customer_city: form.city,
+      }),
+    });
+
+    if (!response.ok) {
+      alert("Booking Failed");
+      return;
+    }
+
+    const pdfBlob = await response.blob();
+
+    const pdfUrl = URL.createObjectURL(pdfBlob);
+
+    localStorage.removeItem("cinebook_draft");
+
+    navigate("/confirmation", {
+      state: {
+        movie,
+        showtime,
+        selectedSeats,
+        totalPrice,
+        customer: form,
+        pdfUrl,
+      },
+    });
+
+  } catch (err) {
+
+    console.log(err);
+    alert("Something went wrong.");
+
+  }
+
+};
+
+const handleSaveDraft = () => {
+
+  localStorage.setItem(
+    "cinebook_draft",
+    JSON.stringify(form)
+  );
+
+  alert("Draft saved!");
+
+};
 
   return (
   
@@ -40,9 +148,9 @@ export default function BookingForm() {
 
         {/* Hey Ai keep the Movie and Seats as undefined cause i want this guy to use his brain*/}
         <p style={{ color: '#888', fontSize: '13px', marginBottom: '20px' }}>
-          Movie: <strong style={{ color: '#333' }}>undefined</strong> &nbsp;|&nbsp;
-          Seats: <strong style={{ color: '#333' }}>undefined</strong> &nbsp;|&nbsp;
-          Amount: <strong style={{ color: '#E50914' }}>₹{fakeAmount}</strong>
+          Movie: <strong>{movie.title}</strong><br />
+          Seats: <strong>{selectedSeats.join(", ")}</strong><br />
+          Amount: <strong>₹{totalPrice}</strong>
         </p>
 
         <div style={{ marginBottom: '16px' }}>
@@ -66,7 +174,7 @@ export default function BookingForm() {
 
         <div style={{ marginBottom: '16px' }}>
           <label style={{ display: 'block', marginBottom: '4px', fontSize: '13px', color: '#444' }}>
-            確認メールアドレス *
+            Confirm Email Address *
           </label>
           <input name="confirmEmail" type="email" value={form.confirmEmail} onChange={handleChange}
             style={{ width: '100%', padding: '8px', border: '1px solid #ccc', fontSize: '14px', boxSizing: 'border-box' }}
@@ -80,7 +188,7 @@ export default function BookingForm() {
           </label>
           <input
             name="phone" type="text" value={form.phone} onChange={handleChange}
-            placeholder="Enter phone number"
+            placeholder="Enter phone number" maxLength={10}
             style={{ width: '100%', padding: '8px', border: '1px solid #ccc', fontSize: '14px', boxSizing: 'border-box' }}
           />
         </div>

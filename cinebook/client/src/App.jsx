@@ -1,19 +1,25 @@
-
-
-import React from 'react'
-import MovieList from './components/MovieList.jsx'
-import MovieDetails from './components/MovieDetails.jsx'
-import SeatSelection from './components/SeatSelection.jsx'
-import BookingForm from './components/BookingForm.jsx'
-import Confirmation from './components/Confirmation.jsx'
-
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import MovieList from "./components/MovieList";
+import MovieDetails from "./components/MovieDetails";
+import SeatSelection from "./components/SeatSelection";
+import BookingForm from "./components/BookingForm";
+import Confirmation from "./components/Confirmation";
 
 function App() {
   return (
-    <div>
-      <MovieList />
-    </div>
-  )
+    <Routes>
+      <Route path="/" element={<MovieList />} />
+
+      <Route path="/movie/:id" element={<MovieDetails />} />
+
+      <Route path="/seats" element={<SeatSelection />} />
+
+      <Route path="/booking" element={<BookingForm />} />
+
+      <Route path="/confirmation" element={<Confirmation />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;

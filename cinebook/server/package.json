@@ -4,14 +4,15 @@
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "dev":   "nodemon index.js"
+    "dev": "nodemon index.js"
   },
   "dependencies": {
-    "cors":     "^2.8.5",
-    "dotenv":   "^16.0.3",
-    "express":  "^4.18.2",
-    "mongoose": "^7.4.0",
-    "pdfkit":   "^0.13.0"
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "mongoose": "^7.8.11",
+    "pdfkit": "^0.13.0",
+    "pg": "^8.22.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

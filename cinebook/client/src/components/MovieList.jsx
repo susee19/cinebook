@@ -1,6 +1,7 @@
 
 
 import React, { useState } from 'react'
+import { useNavigate } from "react-router-dom";
 
 // Mock data simulating what the backend would return
 
@@ -12,20 +13,21 @@ const MOCK_MOVIES = [
   { title: 'Interstellar',    Genre: ['Sci-Fi','Drama'],      rating: '8.6', language: 'English', releaseDate: '2014-11-07T00:00:00.000Z', poster: 'https://picsum.photos/seed/interstellar/300/450',id: 5 },
   { title: 'Pushpa',          Genre: ['Action','Crime'],      rating: '7.5', language: 'Telugu',  releaseDate: '2021-12-17T00:00:00.000Z', poster: 'https://picsum.photos/seed/pushpa/300/450',      id: 6 },
   { title: 'Avatar',          Genre: ['Sci-Fi','Adventure'],  rating: '7.8', language: 'English', releaseDate: '2009-12-18T00:00:00.000Z', poster: 'https://picsum.photos/seed/avatar/300/450',      id: 7 },
-  { title: 'Baahubali 2',     Genre: ['Action','Drama'],      rating: '8.1', language: 'Telugu',  releaseDate: '2017-04-28T00:00:00.000Z', poster: 'https://picsum.photos/seed/baahubali/300/450',   id: 7 },
+  { title: 'Baahubali 2',     Genre: ['Action','Drama'],      rating: '8.1', language: 'Telugu',  releaseDate: '2017-04-28T00:00:00.000Z', poster: 'https://picsum.photos/seed/baahubali/300/450',   id: 8 },
 ]
 
 export default function MovieList() {
   const [movies, setMovies]   = useState(MOCK_MOVIES)
   const [search, setSearch]   = useState('')
   const [toast, setToast]     = useState(false)
+  const navigate = useNavigate();
 
   // BUG #3: search is completely dead.
   const handleSearch = (e) => {
     const val = e.target.value
     setSearch(val)
     const filtered = MOCK_MOVIES.filter(m =>
-      m.Title && m.Title.toLowerCase().includes(val.toLowerCase())
+      m.title && m.title.toLowerCase().includes(val.toLowerCase())
     )
     setMovies(filtered)
   }
@@ -33,11 +35,11 @@ export default function MovieList() {
 // toast is toasting your website find whyyyy!!
   const showToast = () => {
     setToast(true)
-    setTimeout(() => setToast(false), 999999)
+    setTimeout(() => setToast(false), 1000)
   }
 
   return (
-    <div style={{ background: '#141414', minHeight: '100vh', fontFamily: 'Georgia, serif' }}>
+    <div style={{ background: '#141414', minHeight: '100vh', fontFamily: 'Inter, Arial, sans-serif' }}>
 
       {toast && (
         <div style={{
@@ -56,8 +58,8 @@ export default function MovieList() {
       )}
 
       {/* Navbar — inconsistent styling fix it*/}
-      <div style={{ background: '#000', padding: '18px 40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <h1 style={{ color: '#E50914', fontSize: '28px', margin: 0, fontFamily: 'Impact, sans-serif', letterSpacing: '2px' }}>
+      <div style={{ background: '#141414', padding: '18px 40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <h1 style={{ color: '#FFF', fontSize: '28px', margin: 0, fontFamily: 'Inter, Arial, sans-serif', letterSpacing: '2px' }}>
           CINEBOOK
         </h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -74,7 +76,7 @@ export default function MovieList() {
  
           <button
             style={{
-              background: 'transparent', border: '1px solid #E50914', color: '#E50914',
+              background: 'transparent', border: '1px solid #2563EB', color: '#2563EB',
               padding: '8px 18px', borderRadius: '4px', fontSize: '13px', cursor: 'pointer'
             }}
           >
@@ -84,7 +86,7 @@ export default function MovieList() {
       </div>
 
       <div style={{ padding: '30px 40px' }}>
-        <h2 style={{ color: '#fff', fontFamily: 'Comic Sans MS', fontSize: '22px', marginBottom: '20px' }}>
+        <h2 style={{ color: '#fff', fontFamily: 'Inter, Arial, sans-serif', fontSize: '22px', marginBottom: '20px' }}>
           🍿 Now Showing
         </h2>
 
@@ -97,7 +99,7 @@ export default function MovieList() {
           {movies.map((movie) => (
             <div
               key={movie.id}
-              onClick={showToast}
+              onClick={() => navigate(`/movie/${movie.id}`)}
               style={{
                 background: '#1f1f1f', borderRadius: '6px',
                 overflow: 'hidden', cursor: 'pointer', border: '1px solid #333',
@@ -109,21 +111,20 @@ export default function MovieList() {
               <div style={{ padding: '12px' }}>
 
                 <h3 style={{ color: '#fff', margin: '0 0 6px', fontSize: '15px' }}>
-                  {movie.Title}
+                  {movie.title}
                 </h3>
 
                 <p style={{ color: '#aaa', fontSize: '12px', margin: '0 0 4px' }}>
-                  Genre: {movie.Genre}
+                 Genre: {movie.Genre.join(", ")}
                 </p>
 
-                {/* BUG: Shows NaN/5 }
+                {/* BUG: Shows NaN/5 } */}
                 <p style={{ color: '#f5c518', fontSize: '12px', margin: '0 0 4px' }}>
-                  ⭐ {movie.rating + 1}/5
+                  ⭐ {movie.rating}/10
                 </p>
-
                 {/* BUG :Datebayooo */}
                 <p style={{ color: '#777', fontSize: '11px', margin: '0 0 8px' }}>
-                  Release: {movie.releaseDate}
+                  Release:{new Date(movie.releaseDate).toDateString()}
                 </p>
 
                 <p style={{ color: '#aaa', fontSize: '12px', margin: '0 0 10px' }}>
@@ -132,11 +133,11 @@ export default function MovieList() {
 
                 <button
                   style={{
-                    background: '#E50914', color: 'white', border: 'none',
+                    background: '#2563EB', color: 'white', border: 'none',
                     padding: '8px 16px', borderRadius: '3px', cursor: 'pointer',
                     width: '100%', fontSize: '13px'
                   }}
-                  onClick={(e) => { e.stopPropagation(); showToast() }}
+                  onClick={(e) => { e.stopPropagation(); navigate(`/movie/${movie.id}`) }}
                 >
                   Book Now
                 </button>
