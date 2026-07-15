@@ -2,7 +2,8 @@ const express  = require('express')
 const cors = require('cors');
 const pg = require("pg");
 const PDFDocument = require("pdfkit");
-const app  = express()
+const bcrypt = require("bcrypt");
+const app  = express();
 require('dotenv').config();
 const PORT = process.env.PORT || 5000
 const db = new pg.Client({
@@ -304,16 +305,114 @@ app.get("/api/bookings/:movieId/:showtime", async (req, res) => {
       `,
       [req.params.movieId, req.params.showtime]
     );
-
     res.json(result.rows.map(row => row.seat_number));
-
   } catch (err) {
-
     console.log(err);
     res.status(500).json({
       error: "Database Error"
     });
+  }
+});
+app.post("/api/register", async (req, res) => {
+  try {
+    const {
+      name,
+      email,
+      password
+    } = req.body;
 
+    if (!name || !email || !password) {
+
+      return res.status(400).json({
+        error: "Please fill all fields."
+      });
+
+    }
+
+    const existingUser = await db.query(
+      "SELECT * FROM users WHERE email = $1",
+      [email]
+    );
+
+    if (existingUser.rows.length > 0) {
+
+      return res.status(400).json({
+        error: "Email already exists."
+      });
+
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await db.query(
+      `
+      INSERT INTO users
+      (
+        name,
+        email,
+        password
+      )
+      VALUES
+      ($1,$2,$3)
+      `,
+      [
+        name,
+        email,
+        hashedPassword
+      ]
+    );
+    res.json({
+      message: "Registered Successfully!"
+    });
+  }
+  catch (err) {
+    console.log(err);
+    res.status(500).json({
+      error: "Server Error"
+    });
+  }
+});
+app.post("/api/login", async (req, res) => {
+  try {
+    const {
+      email,
+      password
+    } = req.body;
+    const result = await db.query(
+      "SELECT * FROM users WHERE email = $1",
+      [email]
+    );
+    if (result.rows.length === 0) {
+      return res.status(400).json({
+        error: "User not found."
+      });
+    }
+    const user = result.rows[0];
+    
+    const match = await bcrypt.compare(
+      password,
+      user.password
+    );
+
+    if (!match) {
+
+      return res.status(400).json({
+        error: "Incorrect password."
+      });
+
+    }
+    res.json({
+      message: "Login Successful!",
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email
+      }
+    });
+  }
+  catch (err) {
+    console.log(err);
+    res.status(500).json({
+      error: "Server Error"
+    });
   }
 });
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
