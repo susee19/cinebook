@@ -15,11 +15,37 @@ const MOCK_MOVIES = [
   { title: 'Avatar',          Genre: ['Sci-Fi','Adventure'],  rating: '7.8', language: 'English', releaseDate: '2009-12-18T00:00:00.000Z', poster: 'https://picsum.photos/seed/avatar/300/450',      id: 7 },
   { title: 'Baahubali 2',     Genre: ['Action','Drama'],      rating: '8.1', language: 'Telugu',  releaseDate: '2017-04-28T00:00:00.000Z', poster: 'https://picsum.photos/seed/baahubali/300/450',   id: 8 },
 ]
+const POSTERS = {
+  "Inception":
+    "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg",
+
+  "KGF Chapter 2":
+    "https://upload.wikimedia.org/wikipedia/en/d/d0/K.G.F_Chapter_2.jpg",
+
+  "RRR":
+    "https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg",
+
+  "The Dark Knight":
+    "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+
+  "Interstellar":
+    "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+
+  "Pushpa":
+    "https://upload.wikimedia.org/wikipedia/en/1/11/Pushpa_2-_The_Rule.jpg",
+
+  "Avatar":
+    "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
+
+  "Baahubali 2":
+    "https://upload.wikimedia.org/wikipedia/en/9/93/Baahubali_2_The_Conclusion_poster.jpg"
+};
 
 export default function MovieList() {
   const [movies, setMovies]   = useState(MOCK_MOVIES)
   const [search, setSearch]   = useState('')
-  const [toast, setToast]     = useState(false)
+  const [toast, setToast]     = useState(false);
+  const user = JSON.parse(localStorage.getItem("cinebook_user"));
   const navigate = useNavigate();
 
   // BUG #3: search is completely dead.
@@ -73,15 +99,42 @@ export default function MovieList() {
               background: '#333', color: 'white', width: '260px', fontSize: '14px'
             }}
           />
- 
-          <button
-            style={{
-              background: 'transparent', border: '1px solid #2563EB', color: '#2563EB',
-              padding: '8px 18px', borderRadius: '4px', fontSize: '13px', cursor: 'pointer'
-            }}
-          >
-            Login
-          </button>
+          {user ? (
+            <button
+              style={{
+                background: 'transparent',
+                border: '1px solid #2563EB',
+                color: '#2563EB',
+                padding: '8px 18px',
+                borderRadius: '4px',
+                fontSize: '13px',
+                cursor: 'pointer'
+              }}
+              onClick={() => {
+                if (window.confirm("Do you want to logout?")) {
+                  localStorage.removeItem("cinebook_user");
+                  window.location.reload();
+                }
+              }}
+            >
+              Hi, {user.name}
+            </button>
+          ) : (
+            <button
+              style={{
+                background: 'transparent',
+                border: '1px solid #2563EB',
+                color: '#2563EB',
+                padding: '8px 18px',
+                borderRadius: '4px',
+                fontSize: '13px',
+                cursor: 'pointer'
+              }}
+              onClick={() => navigate("/login")}
+            >
+              Login
+            </button>
+          )}
         </div>
       </div>
 
@@ -89,8 +142,6 @@ export default function MovieList() {
         <h2 style={{ color: '#fff', fontFamily: 'Inter, Arial, sans-serif', fontSize: '22px', marginBottom: '20px' }}>
           🍿 Now Showing
         </h2>
-
-=
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
@@ -106,7 +157,13 @@ export default function MovieList() {
               }}
             >
  
-              <img src={movie.poster} alt="" style={{ width: '100%', display: 'block' }} />
+              <img src={POSTERS[movie.title]} alt="" style={{
+                        width: "100%",
+                        height: "540px",
+                        objectFit: "cover",
+                        objectPosition: "center",
+                        display: "block"
+                      }} />
 
               <div style={{ padding: '12px' }}>
 

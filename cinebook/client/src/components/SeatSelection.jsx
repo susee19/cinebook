@@ -7,7 +7,6 @@ const COLS = [1, 2, 3, 4, 5, 6, 7, 8]
 import { useLocation } from "react-router-dom";
 // BUG : I can't see which seat is taken am i blind.uhhh
 
-
 export default function SeatSelection() {
   const [selectedSeats, setSelectedSeats] = useState([])
   const location = useLocation();
@@ -20,11 +19,9 @@ export default function SeatSelection() {
     .then(data => setBookedSeats(data));
 }, [movie.id, showtime]);
 const toggleSeat = (seatId, rowIndex, colIndex) => {
-
     const actualRow = ROWS[rowIndex]
     const actualCol = COLS[colIndex]
     const wrongSeat = `${actualRow}${actualCol}`
-
     setSelectedSeats(prev =>
       prev.includes(wrongSeat)
         ? prev.filter(s => s !== wrongSeat)

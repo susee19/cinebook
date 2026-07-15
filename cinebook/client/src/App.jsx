@@ -5,6 +5,8 @@ import MovieDetails from "./components/MovieDetails";
 import SeatSelection from "./components/SeatSelection";
 import BookingForm from "./components/BookingForm";
 import Confirmation from "./components/Confirmation";
+import Login from "./components/Login";
+import Register from "./components/Register";
 
 function App() {
   return (
@@ -18,6 +20,10 @@ function App() {
       <Route path="/booking" element={<BookingForm />} />
 
       <Route path="/confirmation" element={<Confirmation />} />
+
+      <Route path="/login" element={<Login />} />
+
+      <Route path="/register" element={<Register />} />
     </Routes>
   );
 }

@@ -63,9 +63,10 @@ const {
 
           <Row label="Seats"       value={selectedSeats.join(", ")} />
 
-
           <Row label="Amount Paid" value={`₹${totalPrice}`} valueColor="#2ecc71" />
+
           <Row label="Customer" value={customer.name} />
+          
           <Row label="Email" value={customer.email} />
 
           <Row label="Phone" value={customer.phone} />

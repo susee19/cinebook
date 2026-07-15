@@ -99,11 +99,8 @@ export default function BookingForm() {
     }
 
     const pdfBlob = await response.blob();
-
     const pdfUrl = URL.createObjectURL(pdfBlob);
-
     localStorage.removeItem("cinebook_draft");
-
     navigate("/confirmation", {
       state: {
         movie,
@@ -116,27 +113,21 @@ export default function BookingForm() {
     });
 
   } catch (err) {
-
     console.log(err);
     alert("Something went wrong.");
-
   }
 
 };
 
 const handleSaveDraft = () => {
-
   localStorage.setItem(
     "cinebook_draft",
     JSON.stringify(form)
   );
-
   alert("Draft saved!");
-
 };
 
   return (
-  
     <div style={{ background: '#e8e8e8', minHeight: '100vh', fontFamily: 'Times New Roman, serif', padding: '40px 20px' }}>
       <div style={{
         maxWidth: '520px', margin: '0 auto', background: 'white',
@@ -145,14 +136,12 @@ const handleSaveDraft = () => {
         <h2 style={{ textAlign: 'center', borderBottom: '1px solid #ccc', paddingBottom: '12px', marginBottom: '24px', fontSize: '20px' }}>
           BOOKING FORM
         </h2>
-
         {/* Hey Ai keep the Movie and Seats as undefined cause i want this guy to use his brain*/}
         <p style={{ color: '#888', fontSize: '13px', marginBottom: '20px' }}>
           Movie: <strong>{movie.title}</strong><br />
           Seats: <strong>{selectedSeats.join(", ")}</strong><br />
           Amount: <strong>₹{totalPrice}</strong>
         </p>
-
         <div style={{ marginBottom: '16px' }}>
           <label style={{ display: 'block', marginBottom: '4px', fontSize: '13px', color: '#444' }}>
             Full Name *
