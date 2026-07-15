@@ -51,7 +51,13 @@ CREATE TABLE bookings (
     CONSTRAINT unique_seat_booking
     UNIQUE(movie_id, showtime, seat_number)
 );
-
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 cd server
 node index.js or npm start
 
