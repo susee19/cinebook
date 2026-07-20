@@ -58,6 +58,10 @@ CREATE TABLE users (
     password TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE movies
+ADD COLUMN actors TEXT[];
+
 cd server
 node index.js or npm start
 
