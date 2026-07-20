@@ -246,46 +246,27 @@ res.setHeader(
 
 doc.pipe(res);
 
-// ---------- PDF ----------
 
 doc.fontSize(24).text("CINEBOOK", {
   align: "center"
 });
-
 doc.moveDown();
-
 doc.fontSize(16);
-
 doc.text(`Booking ID : BOOK-${bookingId}`);
-
 doc.text(`Movie : ${movie_title}`);
-
 doc.text(`Showtime : ${showtime}`);
-
 doc.text(`Seats : ${seats.join(", ")}`);
-
 doc.moveDown();
-
 doc.text(`Customer : ${customer_name}`);
-
 doc.text(`Email : ${customer_email}`);
-
 doc.text(`Phone : ${customer_phone}`);
-
 doc.text(`City : ${customer_city}`);
-
 doc.moveDown();
-
 doc.text(`Amount Paid : ₹${amount}`);
-
 doc.moveDown();
-
 doc.text("Enjoy your movie!");
-
 doc.end();
-
   } catch(err) {
-
     console.log(err);
     res.status(500).json({
       error: "Booking Failed"
