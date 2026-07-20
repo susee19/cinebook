@@ -14,7 +14,6 @@ const db = new pg.Client({
   port: process.env.DB_PORT
 });
 db.connect();
-app.use("/tickets", express.static("tickets"));
 const MOCK_MOVIES = [
   {
     id: 1,
@@ -26,6 +25,12 @@ const MOCK_MOVIES = [
     director: "Christopher Nolan",
     description: "A skilled thief enters dreams to steal secrets but is assigned the impossible task of planting an idea instead.",
     showtimes: ["10:00", "13:30", "17:00", "21:15"],
+    actors: [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Tom Hardy",
+      "Elliot Page"
+    ],
     poster: "https://picsum.photos/seed/inception/300/450"
   },
   {
@@ -38,6 +43,12 @@ const MOCK_MOVIES = [
     director: "Prashanth Neel",
     description: "Rocky rises as the ruler of KGF while powerful enemies and the government close in.",
     showtimes: ["09:00", "12:30", "16:30", "20:00"],
+    actors: [
+      "Yash",
+      "Sanjay Dutt",
+      "Raveena Tandon",
+      "Srinidhi Shetty"
+    ],
     poster: "https://picsum.photos/seed/kgf/300/450"
   },
   {
@@ -50,6 +61,12 @@ const MOCK_MOVIES = [
     director: "S. S. Rajamouli",
     description: "Two legendary revolutionaries unite in a fictional tale of courage and friendship.",
     showtimes: ["10:15", "14:00", "18:00", "21:30"],
+    actors: [
+      "N. T. Rama Rao Jr.",
+      "Ram Charan",
+      "Alia Bhatt",
+      "Ajay Devgn"
+    ],
     poster: "https://picsum.photos/seed/rrr/300/450"
   },
   {
@@ -62,6 +79,12 @@ const MOCK_MOVIES = [
     director: "Christopher Nolan",
     description: "Batman faces the Joker, whose chaos pushes Gotham to its limits.",
     showtimes: ["11:00", "15:00", "19:00", "22:30"],
+    actors: [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart",
+      "Michael Caine"
+    ],
     poster: "https://picsum.photos/seed/darkknight/300/450"
   },
   {
@@ -74,6 +97,12 @@ const MOCK_MOVIES = [
     director: "Christopher Nolan",
     description: "A team of astronauts travel through a wormhole in search of humanity's future.",
     showtimes: ["10:30", "14:30", "18:30", "22:00"],
+    actors: [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain",
+      "Michael Caine"
+    ],
     poster: "https://picsum.photos/seed/interstellar/300/450"
   },
   {
@@ -86,6 +115,12 @@ const MOCK_MOVIES = [
     director: "Sukumar",
     description: "A daily wage worker rises through the ranks of the red sandalwood smuggling syndicate.",
     showtimes: ["09:45", "13:15", "17:15", "20:45"],
+    actors: [
+      "Allu Arjun",
+      "Rashmika Mandanna",
+      "Fahadh Faasil",
+      "Sunil"
+    ],
     poster: "https://picsum.photos/seed/pushpa/300/450"
   },
   {
@@ -98,6 +133,12 @@ const MOCK_MOVIES = [
     director: "James Cameron",
     description: "A marine is sent to Pandora and finds himself caught between two worlds.",
     showtimes: ["10:00", "13:45", "17:30", "21:00"],
+    actors: [
+      "Sam Worthington",
+      "Zoe Saldaña",
+      "Sigourney Weaver",
+      "Stephen Lang"
+    ],
     poster: "https://picsum.photos/seed/avatar/300/450"
   },
   {
@@ -110,6 +151,12 @@ const MOCK_MOVIES = [
     director: "S. S. Rajamouli",
     description: "Shivudu discovers the truth behind Amarendra Baahubali and Mahishmati's history.",
     showtimes: ["09:30", "13:00", "17:00", "20:30"],
+    actors: [
+      "Prabhas",
+      "Rana Daggubati",
+      "Anushka Shetty",
+      "Sathyaraj"
+    ],
     poster: "https://picsum.photos/seed/baahubali/300/450"
   }
 ];
@@ -139,10 +186,11 @@ app.get("/seed", async (req, res) => {
           director,
           description,
           poster,
-          showtimes
+          showtimes,
+          actors
         )
         VALUES
-        ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
         `,
         [
           movie.title,
@@ -153,7 +201,8 @@ app.get("/seed", async (req, res) => {
           movie.director,
           movie.description,
           movie.poster,
-          movie.showtimes
+          movie.showtimes,
+          movie.actors
         ]
       );
 
@@ -276,7 +325,6 @@ doc.end();
 });
 app.get("/api/bookings/:movieId/:showtime", async (req, res) => {
   try {
-
     const result = await db.query(
       `
       SELECT seat_number

@@ -1,5 +1,4 @@
 
-
 import React from 'react'
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -87,11 +86,11 @@ export default function MovieDetails() {
           <p style={{ color: '#FFF', marginBottom: '8px' }}>
             <strong>Director:</strong> {movie.director}
           </p>
-           {/* 
+           {
           <p style={{ color: '#FFF', marginBottom: '16px' }}>
-           <strong>Cast:</strong> {movie.cast.join(', ')}
+           <strong>Cast:</strong> {movie.actors.join(', ')}
           </p>
-           *\}
+           }
           {/* BUG :  something you usually see in cards but missing here */}
           <p style={{ color: '#555', lineHeight: '1.6', marginBottom: '20px', fontSize: '14px' }}>
             {movie.description}

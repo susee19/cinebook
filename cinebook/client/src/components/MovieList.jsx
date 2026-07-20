@@ -18,25 +18,18 @@ const MOCK_MOVIES = [
 const POSTERS = {
   "Inception":
     "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg",
-
   "KGF Chapter 2":
     "https://upload.wikimedia.org/wikipedia/en/d/d0/K.G.F_Chapter_2.jpg",
-
   "RRR":
     "https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg",
-
   "The Dark Knight":
     "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-
   "Interstellar":
     "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-
   "Pushpa":
     "https://upload.wikimedia.org/wikipedia/en/1/11/Pushpa_2-_The_Rule.jpg",
-
   "Avatar":
     "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
-
   "Baahubali 2":
     "https://upload.wikimedia.org/wikipedia/en/9/93/Baahubali_2_The_Conclusion_poster.jpg"
 };
